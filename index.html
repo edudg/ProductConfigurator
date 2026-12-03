@@ -351,6 +351,8 @@ const SLS_DYED = [
   {id:'red',    label:'Red',    ref:'Dyed Nylon 12', hex:'#b02a30'},
   {id:'yellow', label:'Yellow', ref:'Dyed Nylon 12', hex:'#e0b42a'}
 ];
+// vapor smoothing (AMT PostPro, chemical vapor): seals the dyed surface, matte -> semi-gloss, grain softened but still visible
+const SLS_VAPOR = SLS_DYED.map(c=>({...c, ref:'Dyed Nylon 12 · vapor smoothed'}));
 const PLASTIC = [
   {id:'black', label:'Black',        ref:'RAL 9005', hex:'#141518'},
   {id:'white', label:'White',        ref:'RAL 9016', hex:'#f1f1ee'},
@@ -372,6 +374,7 @@ const POWDER = [
 const M = {
   slsRaw:   {metal:0, rough:.9, grain:.62, freq:2600, sheen:.35, speck:0, rvar:.12},
   slsDyed:  {metal:0, rough:.85, grain:.56, freq:2600, sheen:.2, speck:0, rvar:.1},
+  slsVapor: {metal:0, rough:.42, grain:.3,  freq:2600, speck:0, rvar:.05, clear:.45, clearRough:.26},   // smooth glossy skin over a softened grain
   anoGloss: {metal:1, rough:.2},
   anoMatte: {metal:1, rough:.46, grain:.06, freq:9000},
   plGloss:  {metal:0, rough:.22, clear:1, clearRough:.04},
@@ -383,7 +386,8 @@ const M = {
 };
 const SLS = [
   {id:'natural', label:'Natural (unfinished)', kind:'slsRaw', colors:SLS_NATURAL},
-  {id:'dyed',    label:'Dyed',                 kind:'slsDyed', colors:SLS_DYED}
+  {id:'dyed',    label:'Dyed',                 kind:'slsDyed', colors:SLS_DYED},
+  {id:'vapor',   label:'Dyed + vapor smoothed', kind:'slsVapor', colors:SLS_VAPOR}
 ];
 const ANO = [
   {id:'gloss', label:'Anodized · glossy', kind:'anoGloss', colors:ANODIZE},
