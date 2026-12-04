@@ -399,9 +399,8 @@ const COMPONENTS = [
   {id:'door',    label:'Cup Door',           tag:'SLS · Nylon 12',      nodes:['cupdoor'],           finishes:SLS},
   {id:'base',    label:'Base Plate',         tag:'Machined aluminum',   nodes:['baseplate'],         finishes:ANO},
   {id:'levers',  label:'Levers',             tag:'Machined aluminum',   nodes:['levers'],             finishes:ANO, link:'base'},
-  {id:'bezel',   label:'Screen Bezel',       tag:'Plastic or aluminum', nodes:['screenbezel'], finishes:[
-    {id:'plgloss', label:'Plastic · glossy', kind:'plGloss', colors:PLASTIC},
-    {id:'plmatte', label:'Plastic · matte',  kind:'plMatte', colors:PLASTIC},
+  {id:'bezel',   label:'Screen Bezel',       tag:'SLS or aluminum', nodes:['screenbezel'], finishes:[
+    ...SLS.map(f=>({...f, label:'SLS · '+f.label.charAt(0).toLowerCase()+f.label.slice(1)})),   // same options as the housing
     {id:'anogloss',label:'Aluminum · anodized glossy', kind:'anoGloss', colors:ANODIZE},
     {id:'anomatte',label:'Aluminum · anodized matte',  kind:'anoMatte', colors:ANODIZE}]},
   {id:'bracket', label:'Power Plug Bracket', tag:'Bent sheet metal',    nodes:['powerplugbracket'], finishes:[
@@ -415,7 +414,7 @@ const BUILTIN = [
   {name:"Black n' blue", cfg:{housing:['dyed','blue'],door:['dyed','black'],base:['gloss','black'],levers:['gloss','black'],bezel:['anogloss','black'],bracket:['pwdtex','black'],link:true}},
   {name:'Green Dash',    cfg:{housing:['dyed','green'],door:['dyed','black'],base:['gloss','black'],levers:['gloss','black'],bezel:['anogloss','black'],bracket:['pwdtex','black'],link:true}},
   {name:'Space Gray',    cfg:{housing:['natural','grey'],door:['natural','grey'],base:['gloss','black'],levers:['matte','black'],bezel:['anogloss','black'],bracket:['pwdtex','black'],link:false}},
-  {name:'Clinical white', cfg:{housing:['natural','white'],door:['dyed','blue'],base:['gloss','blue'],levers:['gloss','blue'],bezel:['plgloss','sblue'],bracket:['anod','blue'],link:true}},
+  {name:'Clinical white', cfg:{housing:['natural','white'],door:['dyed','blue'],base:['gloss','blue'],levers:['gloss','blue'],bezel:['anogloss','blue'],bracket:['anod','blue'],link:true}},
   {name:'Elegant Piano',  cfg:{housing:['natural','white'],door:['dyed','black'],base:['gloss','black'],levers:['gloss','black'],bezel:['anogloss','black'],bracket:['anod','black'],link:true}},
   {name:'Gold rush',      cfg:{housing:['dyed','yellow'],door:['dyed','yellow'],base:['gloss','gold'],levers:['gloss','gold'],bezel:['anogloss','black'],bracket:['anod','black'],link:true}},
   {name:'Stealth black', cfg:{housing:['dyed','black'],door:['dyed','black'],base:['matte','black'],levers:['matte','black'],bezel:['anogloss','black'],bracket:['pwdtex','black'],link:true}}
